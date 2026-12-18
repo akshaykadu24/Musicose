@@ -1,6 +1,10 @@
 import axios from "axios";
 import { CART_ERROR, CART_LOADING, GET_CART } from "./cart.types";
 
+// Backend API address: every API call in this file uses REACT_APP_MUSICOSE_API from .env
+//   DEPLOYED: https://musicose-backend-database.onrender.com
+//   LOCAL:    http://localhost:8080   (switch the line in .env, then restart npm start)
+
 const getHeaders = () => ({
   "Content-Type": "application/json",
   Authorization: JSON.parse(localStorage.getItem("token")),

@@ -1,6 +1,10 @@
 import {GET_PRODUCTS_SUCCESS,GET_PRODUCTS_LOADING,GET_PRODUCTS_ERROR,GET_EARBUD_PRODUCTS_SUCCESS, SORT_projectorES, SORT_projectorESS,GET_SINGLE_PRODUCT_SUCCESS, SORT_BY_ALPHABET, GET_HEADPHONE_PRODUCTS_SUCCESS, GET_BLUETOOTH_HEADPHONE_PRODUCTS_SUCCESS, GET_WATCH_PRODUCTS_SUCCESS, GET_SPEAKER_PRODUCTS_SUCCESS, GET_SEARCH_LOADING, GET_SEARCH_SUCCESS, GET_SEARCH_ERROR} from "./product.types"
 import axios from "axios"
 
+// Backend API address: every API call in this file uses REACT_APP_MUSICOSE_API from .env
+//   DEPLOYED: https://musicose-backend-database.onrender.com
+//   LOCAL:    http://localhost:8080   (switch the line in .env, then restart npm start)
+
 export const getSearchProducts = (value)=>async(dispatch)=>{
   dispatch({ type : GET_SEARCH_LOADING });
   try{

@@ -11,6 +11,10 @@ import {
     USER_SIGNUP_SUCCESS,
 } from './auth.actionTypes'
 
+// Backend API address: every API call in this file uses REACT_APP_MUSICOSE_API from .env
+//   DEPLOYED: https://musicose-backend-database.onrender.com
+//   LOCAL:    http://localhost:8080   (switch the line in .env, then restart npm start)
+
 const getErrorMessage = (err, fallback) =>
     err?.response?.data?.msg || fallback
 
@@ -93,3 +97,17 @@ export const logoutAction = (dispatch)=>{
         actionLabel: "Continue",
     }))
 }
+
+// Forgot password. Both resolve to { ok, msg } like login/signup, so the popup can show errors inline.
+// Success needs the flag the API sends back (sent / updated). An older API without these
+// routes answers 200 with another message, so the popup shows an error instead of going on.
+const postAuth = (path, data, successFlag) =>
+    axios.post(`${process.env.REACT_APP_MUSICOSE_API}/user/${path}`, data)
+        .then(res => res.data?.[successFlag]
+            ? { ok: true, msg: res.data.msg }
+            : { ok: false, msg: "Password reset is not available right now. Please try again later." })
+        .catch(err => ({ ok: false, msg: getErrorMessage(err, "Unable to reach the server. Please try again.") }))
+
+export const requestPasswordReset = (email) => postAuth("forgot-password", { email }, "sent")
+
+export const resetPassword = ({ email, otp, pass }) => postAuth("reset-password", { email, otp, pass }, "updated")

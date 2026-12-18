@@ -1,214 +1,148 @@
 # Musicose
 
-Musicose is an online store for audio products: true wireless earbuds, Bluetooth headphones, wired headphones and speakers.
-We also partnered with a smartwatch brand, so smart watches are sold on the website too.
+An online store for earbuds, headphones, speakers and smart watches, with a separate admin panel to manage products and users.
 
-Shoppers can browse by category, filter and sort products, add them to a cart, apply coupons, enter a delivery address and place an order.
-Admins get a separate admin panel to manage products and users.
+**Live demo:** [musicose.vercel.app](https://musicose.vercel.app/) · **Demo admin:** `tony@gmail.com` / `tony`
 
 ![Musicose home page](public/redme/home.png)
 
-## Live demo
+**Jump to:** [How it works](#how-it-works) · [Set up and run](#set-up-and-run) · [Tech stack](#tech-stack)
 
-- [Musicose](https://musicose.vercel.app/)
+---
 
-## Demo admin account
+## How it works
 
-```
-Email:    tony@gmail.com
-Password: tony
-```
+### For shoppers
 
-Tony owns the smartwatch brand. In his admin panel he can add, edit and delete smart watch products only. He has no access to Musicose's audio products.
+1. **Browse:** pick a category or search from the navbar.
+2. **Filter and sort:** by price range, price, rating or name.
+3. **Open a product:** see photos, price, savings and key features.
+4. **Log in or sign up:** from one popup. Guests are asked to log in when they add to cart.
+5. **Cart:** change quantity and apply a coupon (MUSICOSE10 / 20 / 30 / 50, each unlocks at a minimum cart value).
+6. **Checkout:** enter the address, pick Card, UPI or Cash on delivery (demo, no real payment), and see the order confirmation.
 
-The Musicose owner can add, edit and delete every product (audio and watches), because they own the website.
+| Category page | Product page |
+| --- | --- |
+| ![Category page](public/redme/earbuds.png) | ![Product page](public/redme/single-product.png) |
+| **Cart with coupons** | **Payment** |
+| ![Cart](public/redme/cart-coupon.png) | ![Payment](public/redme/payment-upi.png) |
 
-- Only admin users see the **Open Admin Panel** option in the user menu. Normal users never see it and cannot open the admin pages.
-- An admin can also use the store like a normal user, for example to place an order.
+### Forgot password
 
-## Team members
+On the login popup, click **Forgot password?** → enter your email → type the 6-digit code you get by email and a new password → log in.
+The code expires in 10 minutes and allows 5 wrong tries.
 
-- [Akshay Kadu](https://github.com/akshaykadu24)
-- [Revati Junghare](https://github.com/RevatiJunghare)
-- [Preeti Bildani](https://github.com/Preetibildani)
-- [Aakarsh Patel](https://github.com/aakarshpatel84)
+![Forgot password steps](public/redme/forgot-password.png)
 
-## Features
+### For admins
 
-### Store (user side)
+Admins see **Open Admin Panel** in the user menu (normal users never see it). In the panel they can:
 
-- **New look**: new Musicose logo, redesigned navbar with a categories menu, search bar and cart badge, redesigned footer
-- **Home page**: banner carousel, Daily Deals row with a countdown timer, smart watch carousel and an "Explore More" collections slider
-- **Search**: live search in the navbar that shows matching products as you type (also works on mobile)
-- **Category pages**: True Wireless Earbuds, Bluetooth Headphones, Wired Headphones, Speakers and Smart Watches
-  - search inside the category
-  - price filters: Under ₹1,000, ₹1,000 – ₹2,000, ₹2,000 – ₹5,000, Above ₹5,000
-  - sort by Featured, Price (low to high / high to low), Top Rated, Name (A to Z)
-  - product cards with discount badge, rating, key features, "You save" amount and the best coupon for that product
-- **Product page**: image gallery, price and savings, key features, Add to cart / Buy now, pincode delivery check and "You may also like" products
-- **Login / Signup popup**: one popup with Log in and Sign up tabs and a success message after login
-- **Login required popup**: if a guest clicks Add to cart or the cart icon, they are asked to log in first
-- **Cart**: change quantity, remove items, order summary with MRP, discount, coupon and total savings
-- **Coupons**: MUSICOSE10, MUSICOSE20, MUSICOSE30 and MUSICOSE50. Each coupon unlocks at a minimum cart value, and the cart shows how much more you need to add to unlock the next one
-- **Checkout**: Cart → Address → Payment steps, address form with validation
-- **Payment (demo)**: Credit / Debit card, UPI or Cash on delivery. No real payment is made and card details are never stored
-- **Order confirmation**: order ID, items, payment method, total, savings, delivery address and estimated delivery date
-- **Responsive**: works on mobile, tablet and desktop
+- search, filter, edit and delete products
+- add a product with a live store preview
+- view and delete users, and see their own profile
 
-### Admin panel
+Tony is the smartwatch partner, so he manages smart watch products only. The Musicose owner manages all products.
 
-- Dark admin navbar with All Products, Add Product, All Users, My Profile, Store and Logout
-- **Products**: stats (total products, categories, average price, average discount), search by name or ID, filter by category, sort, pagination
-- **Edit product**: popup form with a live preview. Save is enabled only after something changes
-- **Delete product**: asks for confirmation before deleting
-- **Add product**: form with a live "store preview" card, automatic discount calculation and a progress bar for required fields. Saves who added the product and when
-- **Users**: stats (total users, customers, admins, joined in the last 30 days), search, filter by role, sort, pagination, copy user ID, delete user
-- **My Profile**: account details and admin shortcuts
+| Products | Add product |
+| --- | --- |
+| ![Admin products](public/redme/admin-products.png) | ![Add product](public/redme/admin-add-product.png) |
 
-## Tech stack
+<details>
+<summary><b>More screenshots</b></summary>
 
-**Frontend:** React 18, Redux (redux-thunk), React Router v6, Chakra UI, Axios, Swiper / React Slick, React Icons
+| | |
+| --- | --- |
+| **Login popup** ![Login](public/redme/login-modal.png) | **Guest asked to log in** ![Login required](public/redme/guest-login-required.png) |
+| **Smart watches** ![Watches](public/redme/watch.png) | **Cart** ![Cart](public/redme/cart.png) |
+| **Checkout** ![Checkout](public/redme/checkout.png) | **Order confirmation** ![Thank you](public/redme/thank-you.png) |
+| **Edit product** ![Edit product](public/redme/admin-edit-product.png) | **Users (names blurred)** ![Users](public/redme/admin-users.png) |
+| **Admin profile** ![Profile](public/redme/admin-profile.png) | **User menu** ![User menu](public/redme/navbar-loggedin-menu.png) |
+| **Mobile** <img src="public/redme/mobile-home.png" width="220" /> | **Mobile** <img src="public/redme/mobile-earbuds.png" width="220" /> |
 
-**Backend:** Node.js, Express.js, MongoDB (Atlas), Mongoose, JWT, bcrypt
+</details>
 
-**Hosting:** Frontend on Vercel, backend on Render
+---
 
-## Run the project locally
+## Set up and run
 
-Clone the repository first.
+**You need:** Node.js 18+ and a MongoDB database (MongoDB Atlas or local).
 
-### Backend
+The project has two repos:
+
+- **Frontend** (this repo): [Musicose](https://github.com/akshaykadu24/Musicose), deployed on Vercel
+- **Backend:** [Musicose-backend-database](https://github.com/akshaykadu24/Musicose-backend-database), deployed on Render
+
+### 1. Backend
 
 ```bash
-cd backend
+git clone https://github.com/akshaykadu24/Musicose-backend-database.git
+cd Musicose-backend-database
 npm install
 npm run server
 ```
 
-Create `backend/.env` with:
+Create `.env` in the backend folder:
 
 ```
-url=<your MongoDB Atlas connection string>
-port=<port number, for example 8080>
+url=mongodb+srv://<user>:<password>@<cluster>/<db>
+port=8080
+
+# For forgot password emails (Gmail: use an App Password)
+SMTP_USER=you@gmail.com
+SMTP_PASS=your-app-password
 ```
 
-### Frontend
+Without `SMTP_USER` / `SMTP_PASS`, the reset code is printed in the backend console. That is fine for local testing only.
+
+Run the backend tests with `npm test`.
+
+### 2. Frontend
+
+In a new terminal:
 
 ```bash
+git clone https://github.com/akshaykadu24/Musicose.git
+cd Musicose
 npm install
 npm start
 ```
 
-Create `.env` in the project root with:
+Create `.env` in the frontend folder:
 
 ```
-REACT_APP_MUSICOSE_API=<backend URL, for example http://localhost:8080>
+REACT_APP_MUSICOSE_API=http://localhost:8080
 ```
 
-The app opens at `http://localhost:3000`. Log in as an admin to see the admin panel.
+Open `http://localhost:3000`. To see the admin panel, sign up and choose **Admin** as the account type.
 
-### API routes
+<details>
+<summary><b>API routes</b></summary>
 
 | Method | Route | Use |
 | --- | --- | --- |
-| POST | `/user/register` | Sign up |
-| POST | `/user/login` | Log in (returns a JWT) |
-| GET | `/user` | All users (admin) |
-| DELETE | `/user/delete/:id` | Delete a user (admin) |
-| GET | `/products` | All products |
-| GET | `/search?search=` | Search products |
-| GET | `/adminProduct` | Admin product list |
-| POST | `/adminProduct/create` | Add a product |
-| PATCH | `/adminProduct/update/:id` | Update a product |
-| DELETE | `/adminProduct/delete/:id` | Delete a product |
-| GET | `/cart` | Get the logged-in user's cart |
-| POST | `/cart/create/:id` | Add a product to the cart |
-| PATCH | `/cart/update/:id` | Change quantity |
-| DELETE | `/cart/delete/:id` | Remove from cart |
-| DELETE | `/cart/clear` | Empty the cart after an order |
+| POST | `/user/register` · `/user/login` | Sign up · log in (returns a JWT) |
+| POST | `/user/forgot-password` | Email a 6-digit reset code |
+| POST | `/user/reset-password` | Check the code and set a new password |
+| GET · DELETE | `/user` · `/user/delete/:id` | All users · delete a user (admin) |
+| GET | `/products` · `/search?search=` | All products · search |
+| GET · POST | `/adminProduct` · `/adminProduct/create` | Admin product list · add |
+| PATCH · DELETE | `/adminProduct/update/:id` · `/adminProduct/delete/:id` | Update · delete a product |
+| GET · POST | `/cart` · `/cart/create/:id` | Get cart · add to cart |
+| PATCH · DELETE | `/cart/update/:id` · `/cart/delete/:id` · `/cart/clear` | Change quantity · remove · empty |
 
-## User flow
+</details>
 
-1. Open the home page
-2. Log in or sign up
-3. Browse a category, or search for a product
-4. Open a product to see its details
-5. Add the product to the cart
-6. Change quantity or remove items, and apply a coupon
-7. Enter the delivery address
-8. Choose a payment method and place the order
-9. See the order confirmation
+---
 
-## Screenshots
+## Tech stack
 
-### Store (user side)
+- **Frontend:** React 18, Redux, React Router, Chakra UI, Axios, Swiper
+- **Backend:** Node.js, Express, MongoDB, Mongoose, JWT, bcrypt, Nodemailer
+- **Hosting:** Vercel (frontend), Render (backend)
 
-#### Home page
-![Home page](public/redme/home.png)
+## Team
 
-#### Login / Signup popup
-![Login popup](public/redme/login-modal.png)
+### [Akshay Kadu](https://github.com/akshaykadu24)
 
-#### Login success message
-![Login success](public/redme/login-success.png)
-
-#### Navbar after login (admin user menu)
-![Logged-in navbar with user menu](public/redme/navbar-loggedin-menu.png)
-
-#### Guest clicks Add to cart: asked to log in first
-![Login required popup](public/redme/guest-login-required.png)
-
-#### Category page: True Wireless Earbuds
-![Earbuds category page](public/redme/earbuds.png)
-
-#### Category page: Smart Watches
-![Smart watches category page](public/redme/watch.png)
-
-#### Product page
-![Single product page](public/redme/single-product.png)
-
-#### Cart with coupons
-![Cart page](public/redme/cart.png)
-
-#### Coupon applied
-![Coupon applied](public/redme/cart-coupon.png)
-
-#### Checkout: delivery address
-![Checkout page](public/redme/checkout.png)
-
-#### Payment
-![Payment page](public/redme/payment-upi.png)
-
-#### Order confirmation
-![Thank you page](public/redme/thank-you.png)
-
-#### Mobile view
-
-<p>
-  <img src="public/redme/mobile-home.png" alt="Mobile home page" width="300" />
-  &nbsp;&nbsp;
-  <img src="public/redme/mobile-earbuds.png" alt="Mobile category page" width="300" />
-</p>
-
-### Admin panel
-
-#### All products
-![Admin products page](public/redme/admin-products.png)
-
-#### Edit product
-![Edit product popup](public/redme/admin-edit-product.png)
-
-#### Add product with live preview
-![Add product page](public/redme/admin-add-product.png)
-
-#### All users (names and emails blurred)
-![Admin users page](public/redme/admin-users.png)
-
-#### My profile
-![Admin profile page](public/redme/admin-profile.png)
-
-## Thank you
-
-Thank you for taking the time to visit our project. We built it with a lot of effort and hope you enjoy it.
-
-_<p align="center"><sub>- README designed by <a href="https://github.com/akshaykadu24">Akshay Kadu</a> -</sub></p>_
+[Revati Junghare](https://github.com/RevatiJunghare) · [Preeti Bildani](https://github.com/Preetibildani) · [Aakarsh Patel](https://github.com/aakarshpatel84)

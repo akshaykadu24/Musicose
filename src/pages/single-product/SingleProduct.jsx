@@ -41,6 +41,10 @@ import { Ratings } from "../../components/Carousal/Carousal/Ratings";
 import { addCart } from "../../redux/cart/cart.action";
 import { getSingleData } from "../../redux/product/product.action";
 
+// Backend API address: every API call in this file uses REACT_APP_MUSICOSE_API from .env
+//   DEPLOYED: https://musicose-backend-database.onrender.com
+//   LOCAL:    http://localhost:8080   (switch the line in .env, then restart npm start)
+
 const categoryInfo = {
   earbud: { name: "Earbuds", path: "/earbuds" },
   headphone: { name: "Wired Headphones", path: "/headphone" },
